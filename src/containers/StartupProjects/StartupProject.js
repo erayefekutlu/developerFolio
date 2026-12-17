@@ -1,7 +1,6 @@
 import React, {useContext} from "react";
 import "./StartupProjects.scss";
 import {bigProjects} from "../../portfolio";
-import {Fade} from "react-reveal";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function StartupProject() {
@@ -18,8 +17,7 @@ export default function StartupProject() {
     return null;
   }
   return (
-    <Fade bottom duration={1000} distance="20px">
-      <div className="main" id="projects">
+    <div className="main">
         <div>
           <h1 className="skills-heading">{bigProjects.title}</h1>
           <p
@@ -42,6 +40,8 @@ export default function StartupProject() {
                   {project.image ? (
                     <div className="project-image">
                       <img
+                        decoding="async"
+                        loading="lazy"
                         src={project.image}
                         alt={project.projectName}
                         className="card-image"
@@ -85,6 +85,5 @@ export default function StartupProject() {
           </div>
         </div>
       </div>
-    </Fade>
   );
 }

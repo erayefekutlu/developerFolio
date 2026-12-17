@@ -1,16 +1,12 @@
 import React from "react";
 import "./Progress.scss";
-import {illustration, techStack, uiText} from "../../portfolio";
+import {techStack, uiText} from "../../portfolio";
 import skillImage from "../../assets/images/skill.svg";
-import {Fade} from "react-reveal";
-import Build from "../../assets/lottie/build";
-import DisplayLottie from "../../components/displayLottie/DisplayLottie";
 
 export default function StackProgress() {
   if (techStack.viewSkillBars) {
     return (
-      <Fade bottom duration={1000} distance="20px">
-        <div className="skills-container">
+      <div className="skills-container">
           <div className="skills-bar">
             <h1 className="skills-heading">{uiText.headings.proficiency}</h1>
             {techStack.experience.map((exp, i) => {
@@ -29,19 +25,16 @@ export default function StackProgress() {
           </div>
 
           <div className="skills-image">
-            {illustration.animated ? (
-              <DisplayLottie animationData={Build} />
-            ) : (
-              <img
-                alt={uiText.navigation.skills}
-                src={skillImage}
-                width="647"
-                height="632"
-              />
-            )}
+            <img
+              alt={uiText.navigation.skills}
+              decoding="async"
+              loading="lazy"
+              src={skillImage}
+              width="647"
+              height="632"
+            />
           </div>
         </div>
-      </Fade>
     );
   }
   return null;

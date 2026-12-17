@@ -14,7 +14,7 @@ export default function SoftwareSkill() {
                 className="software-skill-inline"
                 name={skills.skillName}
               >
-                <i className={skills.fontAwesomeClassname}></i>
+                <span className="software-skill-name">{skills.skillName}</span>
                 <p>{skills.skillName}</p>
               </li>
             );

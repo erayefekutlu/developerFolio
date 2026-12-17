@@ -13,7 +13,9 @@
   border-radius: 2.6rem;
   cursor: pointer;
   display: inline-block;
-  font-size: 1.3rem;
+  font-family: inherit;
+  font-size: 0;
+  font-style: normal;
   height: 2.6rem;
   line-height: 2.6rem;
   margin: 0 5px;
@@ -27,6 +29,22 @@
   margin-bottom: 10px;
   transition: 0.2s ease-in;
 }
+
+.icon-button i::before {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.github i::before { content: "GH"; }
+.linkedin i::before { content: "in"; }
+.google i::before { content: "@"; }
+.gitlab i::before { content: "GL"; }
+.facebook i::before { content: "f"; }
+.instagram i::before { content: "◎"; }
+.twitter i::before { content: "X"; }
+.medium i::before { content: "M"; }
+.stack-overflow i::before { content: "SO"; }
+.kaggle i::before { content: "K"; }
 
 .facebook i {
   background-color: $faceBook;

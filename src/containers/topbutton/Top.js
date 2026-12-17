@@ -27,7 +27,7 @@ export default function Top() {
   // When the user clicks on the button, scroll to the top of the document
   return (
     <button onClick={TopEvent} id="topButton" title={uiText.actions.goToTop}>
-      <i className="fas fa-hand-point-up" aria-hidden="true"></i>
+      <span aria-hidden="true">↑</span>
     </button>
   );
 }

@@ -1,20 +1,29 @@
 import React, {useEffect, useState, lazy, Suspense} from "react";
 import Header from "../components/header/Header";
 import Greeting from "./greeting/Greeting";
-import Skills from "./skills/Skills";
-import StackProgress from "./skillProgress/skillProgress";
-import Education from "./education/Education";
-import WorkExperience from "./workExperience/WorkExperience";
-import Achievement from "./achievement/Achievement";
-import Footer from "../components/footer/Footer";
-import SplashScreen from "./splashScreen/SplashScreen";
-import {splashScreen} from "../portfolio";
+import DeferredSection from "../components/deferredSection/DeferredSection";
+import {
+  achievementSection,
+  blogSection,
+  openSource,
+  podcastSection,
+  skillsSection,
+  talkSection,
+  twitterDetails,
+  workExperiences
+} from "../portfolio";
 import {StyleProvider} from "../contexts/StyleContext";
 import {useLocalStorage} from "../hooks/useLocalStorage";
 import "./Main.scss";
 
-// Lazy load only non-visual components
+const Skills = lazy(() => import("./skills/Skills"));
+const StackProgress = lazy(() => import("./skillProgress/skillProgress"));
+const Education = lazy(() => import("./education/Education"));
+const WorkExperience = lazy(() => import("./workExperience/WorkExperience"));
 const StartupProject = lazy(() => import("./StartupProjects/StartupProject"));
+const Achievement = lazy(() => import("./achievement/Achievement"));
+const Contact = lazy(() => import("./contact/Contact"));
+const Footer = lazy(() => import("../components/footer/Footer"));
 const Blogs = lazy(() => import("./blogs/Blogs"));
 const Talks = lazy(() => import("./talks/Talks"));
 const Podcast = lazy(() => import("./podcast/Podcast"));
@@ -25,19 +34,19 @@ const ScrollToTopButton = lazy(() => import("./topbutton/Top"));
 const Main = () => {
   const darkPref = window.matchMedia("(prefers-color-scheme: dark)");
   const [isDark, setIsDark] = useLocalStorage("isDark", darkPref.matches);
-  const [isShowingSplashAnimation, setIsShowingSplashAnimation] =
-    useState(true);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
-    if (splashScreen.enabled) {
-      const splashTimer = setTimeout(
-        () => setIsShowingSplashAnimation(false),
-        splashScreen.duration
-      );
-      return () => {
-        clearTimeout(splashTimer);
-      };
-    }
+    const markAsInteracted = () => setHasInteracted(true);
+    window.addEventListener("scroll", markAsInteracted, {once: true});
+    window.addEventListener("pointerdown", markAsInteracted, {once: true});
+    window.addEventListener("keydown", markAsInteracted, {once: true});
+
+    return () => {
+      window.removeEventListener("scroll", markAsInteracted);
+      window.removeEventListener("pointerdown", markAsInteracted);
+      window.removeEventListener("keydown", markAsInteracted);
+    };
   }, []);
 
   const changeTheme = () => {
@@ -47,33 +56,78 @@ const Main = () => {
   return (
     <div className={isDark ? "dark-mode" : null}>
       <StyleProvider value={{isDark: isDark, changeTheme: changeTheme}}>
-        {isShowingSplashAnimation && splashScreen.enabled ? (
-          <SplashScreen />
-        ) : (
-          <>
-            <Header />
-            <Greeting />
-            <Skills />
-            <StackProgress />
-            <Education />
-            <WorkExperience />
-            <Suspense fallback={<div />}>
-              <StartupProject />
+        <>
+          <Header />
+          <Greeting />
+          {skillsSection.display && (
+            <DeferredSection id="skills" minHeight="720px">
+              <Suspense fallback={null}>
+                <Skills />
+              </Suspense>
+            </DeferredSection>
+          )}
+          <DeferredSection minHeight="480px">
+            <Suspense fallback={null}>
+              <StackProgress />
             </Suspense>
-            <Achievement />
-            <Suspense fallback={<div />}>
-              <Blogs />
-              <Talks />
-              <Twitter />
-              <Podcast />
-              <Profile />
+          </DeferredSection>
+          <DeferredSection minHeight="400px">
+            <Suspense fallback={null}>
+              <Education />
             </Suspense>
-            <Footer />
+          </DeferredSection>
+          {workExperiences.display && (
+            <DeferredSection minHeight="400px">
+              <Suspense fallback={null}>
+                <WorkExperience />
+              </Suspense>
+            </DeferredSection>
+          )}
+          {openSource.display && (
+            <DeferredSection id="projects" minHeight="760px">
+              <Suspense fallback={null}>
+                <StartupProject />
+              </Suspense>
+            </DeferredSection>
+          )}
+          {achievementSection.display && (
+            <DeferredSection id="achievements" minHeight="800px">
+              <Suspense fallback={null}>
+                <Achievement />
+              </Suspense>
+            </DeferredSection>
+          )}
+          <DeferredSection id="contact" minHeight="400px">
+            <Suspense fallback={null}>
+              <Contact />
+            </Suspense>
+          </DeferredSection>
+          {(blogSection.display ||
+            talkSection.display ||
+            twitterDetails.display ||
+            podcastSection.display ||
+            openSource.showGithubProfile === "true") && (
+            <DeferredSection minHeight="1px">
+              <Suspense fallback={null}>
+                {blogSection.display && <Blogs />}
+                {talkSection.display && <Talks />}
+                {twitterDetails.display && <Twitter />}
+                {podcastSection.display && <Podcast />}
+                {openSource.showGithubProfile === "true" && <Profile />}
+              </Suspense>
+            </DeferredSection>
+          )}
+          <DeferredSection minHeight="100px">
+            <Suspense fallback={<div />}>
+              <Footer />
+            </Suspense>
+          </DeferredSection>
+          {hasInteracted && (
             <Suspense fallback={<div />}>
               <ScrollToTopButton />
             </Suspense>
-          </>
-        )}
+          )}
+        </>
       </StyleProvider>
     </div>
   );

@@ -1,11 +1,8 @@
-import React, {createRef, useContext} from "react";
-import {Fade, Slide} from "react-reveal";
+import React, {useContext} from "react";
 import "./EducationCard.scss";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function EducationCard({school}) {
-  const imgRef = createRef();
-
   const GetDescBullets = ({descBullets}) => {
     return descBullets
       ? descBullets.map((item, i) => (
@@ -21,14 +18,14 @@ export default function EducationCard({school}) {
     console.error(`Image of ${school.name} is missing in education section`);
   return (
     <div>
-      <Fade left duration={1000}>
-        <div className="education-card">
+      <div className="education-card">
           {school.logo && (
             <div className="education-card-left">
               <img
                 crossOrigin={"anonymous"}
-                ref={imgRef}
                 className="education-roundedimg"
+                decoding="async"
+                loading="lazy"
                 src={school.logo}
                 alt={school.schoolName}
               />
@@ -62,11 +59,8 @@ export default function EducationCard({school}) {
               </div>
             </div>
           </div>
-        </div>
-      </Fade>
-      <Slide left duration={2000}>
-        <div className="education-card-border"></div>
-      </Slide>
+      </div>
+      <div className="education-card-border"></div>
     </div>
   );
 }

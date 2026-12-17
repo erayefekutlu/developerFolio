@@ -15,17 +15,19 @@
   margin-bottom: 20px;
 }
 
-.software-skill-inline > i {
+.software-skill-name {
   color: $subTitle;
+  font-size: 0.6em;
+  font-weight: 700;
 }
 
-.software-skill-inline > i:hover {
+.software-skill-name:hover {
   color: $skillsColor;
 }
 .software-skill-inline > p {
   color: $subTitle;
   font-size: 10px;
 }
-.software-skill-inline > i:hover ~ p {
+.software-skill-name:hover ~ p {
   color: $skillsColor;
 }
