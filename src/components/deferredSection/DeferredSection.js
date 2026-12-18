@@ -28,7 +28,7 @@ export default function DeferredSection({children, id, minHeight}) {
     <section
       id={id}
       ref={sectionRef}
-      style={shouldRender ? undefined : {minHeight}}
+      style={{minHeight}}
     >
       {shouldRender ? children : null}
     </section>

@@ -10,13 +10,15 @@ $topButtonHover: #000;
 // text colors light theme
 $titleColor: #000000;
 $textColor: #000000;
-$subTitle: #868e96;
+$subTitle: #5f6874;
 $cardSubtitle: #666666;
 $talkCardSubTitle: #7f8287;
 $blogCardTitleColor: #262626;
 
 // text color dark theme
 $textColorDark: #ffffff;
+$textColorDarkMuted: #c4cbd8;
+$textColorDarkSubtle: #aab4c4;
 
 // toggle switch colors
 $toggleCheck: #2196f3;
@@ -37,6 +39,9 @@ $lightBackground3: #f5f2f4;
 $blogCardContainerColor: #586069;
 // dark background colors
 $darkBackground: #171c28;
+$darkSurface: #212938;
+$darkSurfaceHover: #2a3548;
+$darkBorder: #3b465a;
 
 // light theme box shadows
 $lightBoxShadowDark: rgba(0, 0, 0, 0.2);
@@ -44,7 +49,7 @@ $lightBoxShadow: rgba(0, 0, 0, 0.1);
 $lightBoxShadowDarker: rgba(0, 0, 0, 0.3);
 
 // dark theme box shadows
-$darkBoxShadow: #d9dbdf;
+$darkBoxShadow: rgba(0, 0, 0, 0.35);
 $darkBoxShadow2: #ffffff;
 
 // linear gradients
@@ -59,6 +64,7 @@ $experienceCardBannerLG: linear-gradient(
 
 // borders
 $progressBarBackground: rgb(243, 239, 239);
+$progressBarBackgroundDark: #3b465a;
 $lightBorder1: rgba(211, 211, 211, 0.397);
 $educationCardBorder: #a9a7f9;
 

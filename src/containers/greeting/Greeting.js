@@ -51,6 +51,8 @@ export default function Greeting() {
           <div className="greeting-image-div">
             <img
               alt="man sitting on table"
+              decoding="async"
+              fetchpriority="high"
               src={manOnTable}
               width="996"
               height="828"

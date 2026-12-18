@@ -25,6 +25,16 @@
   transition: width 0.6s ease-in-out;
 }
 
+.dark-mode.education-text-subHeader,
+.dark-mode.education-text-duration,
+.dark-mode .education-text-school {
+  color: $textColorDark;
+}
+
+.dark-mode .education-card-border {
+  border-color: $darkBorder;
+}
+
 .education-head {
   display: flex;
   flex-direction: row;

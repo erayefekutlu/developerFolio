@@ -33,8 +33,24 @@
 .certificate-card:hover {
   box-shadow: $lightBoxShadowDark 0px 20px 30px -10px;
 }
+
+.dark-mode.certificate-card {
+  background-color: $darkSurface;
+  border-color: $darkBorder;
+  box-shadow: $darkBoxShadow 0px 10px 30px -15px;
+}
+
 .dark-mode.certificate-card:hover {
-  box-shadow: $achievementCertificateCardHoverDark 0px 20px 30px -10px;
+  background-color: $darkSurfaceHover;
+  box-shadow: $darkBoxShadow 0px 20px 30px -10px;
+}
+
+.dark-mode.certificate-card .card-title {
+  color: $textColorDark;
+}
+
+.dark-mode.certificate-card .card-subtitle {
+  color: $textColorDarkMuted;
 }
 .certificate-image-div {
   position: relative;

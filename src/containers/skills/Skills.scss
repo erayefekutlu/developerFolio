@@ -28,6 +28,11 @@
   color: $subTitle;
 }
 
+.dark-mode .skills-text-subtitle,
+.dark-mode .skills-text {
+  color: $textColorDarkMuted !important;
+}
+
 /* Media Query */
 @media (max-width: 1380px) {
   .skills-heading {

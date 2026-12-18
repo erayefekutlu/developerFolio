@@ -16,10 +16,12 @@ export default function AchievementCard({cardInfo, isDark}) {
       <div className="certificate-image-div">
         <img
           decoding="async"
+          height="250"
           loading="lazy"
           src={cardInfo.image}
           alt={cardInfo.imageAlt || "Card Thumbnail"}
           className="card-image"
+          width="250"
         ></img>
       </div>
       <div className="certificate-detail-div">

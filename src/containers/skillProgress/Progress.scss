@@ -19,6 +19,10 @@
   position: relative;
   overflow: hidden;
 }
+
+.dark-mode .meter {
+  background: $progressBarBackgroundDark;
+}
 .skill {
   line-height: 3.5vw;
 }

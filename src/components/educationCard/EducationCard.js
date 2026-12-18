@@ -25,9 +25,11 @@ export default function EducationCard({school}) {
                 crossOrigin={"anonymous"}
                 className="education-roundedimg"
                 decoding="async"
+                height="96"
                 loading="lazy"
                 src={school.logo}
                 alt={school.schoolName}
+                width="96"
               />
             </div>
           )}

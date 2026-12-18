@@ -28,3 +28,17 @@
 .subTitle {
   color: $subTitle;
 }
+
+.dark-mode {
+  color: $textColorDark;
+  color-scheme: dark;
+}
+
+.dark-mode .subTitle,
+.dark-mode .project-subtitle,
+.dark-mode .contact-subtitle,
+.dark-mode .education-text-desc,
+.dark-mode .education-text-bullets,
+.dark-mode .education-text-duration {
+  color: $textColorDarkMuted !important;
+}

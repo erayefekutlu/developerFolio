@@ -33,6 +33,16 @@
   transition: all 0.3s;
 }
 
+.dark-mode .contact-detail,
+.dark-mode .contact-detail-email {
+  color: $textColorDark;
+}
+
+.dark-mode .contact-detail:hover,
+.dark-mode .contact-detail-email:hover {
+  color: $textColorDarkMuted;
+}
+
 .contact-subtitle {
   text-transform: uppercase;
 }

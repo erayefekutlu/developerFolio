@@ -37,11 +37,14 @@
 }
 
 .dark-mode.project-card {
-  background-color: $darkBackground;
+  background-color: $darkSurface;
+  border-color: $darkBorder;
+  box-shadow: $darkBoxShadow 0px 10px 30px -15px;
 }
 
 .dark-mode.project-card:hover {
-  box-shadow: $achievementCertificateCardHoverDark 0px 20px 30px -10px;
+  background-color: $darkSurfaceHover;
+  box-shadow: $darkBoxShadow 0px 20px 30px -10px;
 }
 
 .dark-mode .card-title {
@@ -49,7 +52,7 @@
 }
 
 .dark-mode .card-subtitle {
-  color: $subTitle;
+  color: $textColorDarkMuted;
 }
 
 .project-image {

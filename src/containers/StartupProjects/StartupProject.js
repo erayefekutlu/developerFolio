@@ -41,10 +41,12 @@ export default function StartupProject() {
                     <div className="project-image">
                       <img
                         decoding="async"
+                        height="250"
                         loading="lazy"
                         src={project.image}
                         alt={project.projectName}
                         className="card-image"
+                        width="250"
                       ></img>
                     </div>
                   ) : null}

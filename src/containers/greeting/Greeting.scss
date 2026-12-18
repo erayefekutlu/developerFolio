@@ -90,6 +90,17 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .wave-emoji {
+    animation: none;
+  }
+}
+
 /* Media Query */
 @media (max-width: 1380px) {
   .greeting-text {
