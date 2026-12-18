@@ -58,7 +58,7 @@ const policy = [
 const referrer = "strict-origin-when-cross-origin";
 const headers = {
   "Content-Security-Policy": policy + "; frame-ancestors 'none'",
-  "Strict-Transport-Security": "max-age=31536000",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
   "Referrer-Policy": referrer,
