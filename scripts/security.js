@@ -38,11 +38,14 @@ if (hashes.length !== 2)
   throw new Error("Missing language or Analytics script");
 
 const policy = [
-  "default-src 'self'",
+  "default-src 'none'",
   "base-uri 'none'",
   "object-src 'none'",
   "form-action 'self'",
   "frame-src 'none'",
+  "worker-src 'none'",
+  "manifest-src 'self'",
+  "font-src 'self'",
   "script-src 'self' " +
     hashes.join(" ") +
     " https://www.googletagmanager.com https://static.cloudflareinsights.com",
