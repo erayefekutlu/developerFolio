@@ -15,7 +15,9 @@ export default function Skills() {
       <div className="skills-main-div">
         <div className="skills-image-div">
           <img
-            alt="Man Working"
+            alt=""
+            loading="lazy"
+            decoding="async"
             src={developerActivity}
             width="1035"
             height="832"

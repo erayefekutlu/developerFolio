@@ -1,6 +1,5 @@
 import React, {useContext} from "react";
 import "./Greeting.scss";
-import manOnTable from "../../assets/images/manOnTable.svg";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
 import Button from "../../components/button/Button";
 import {greeting, uiText} from "../../portfolio";
@@ -50,10 +49,10 @@ export default function Greeting() {
           </div>
           <div className="greeting-image-div">
             <img
-              alt="man sitting on table"
+              alt=""
               decoding="async"
               fetchpriority="high"
-              src={manOnTable}
+              src={process.env.PUBLIC_URL + "/manOnTable.svg"}
               width="996"
               height="828"
             />

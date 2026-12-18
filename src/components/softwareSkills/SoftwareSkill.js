@@ -15,7 +15,6 @@ export default function SoftwareSkill() {
                 name={skills.skillName}
               >
                 <span className="software-skill-name">{skills.skillName}</span>
-                <p>{skills.skillName}</p>
               </li>
             );
           })}

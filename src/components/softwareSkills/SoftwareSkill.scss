@@ -24,14 +24,6 @@
 .software-skill-name:hover {
   color: $skillsColor;
 }
-.software-skill-inline > p {
-  color: $subTitle;
-  font-size: 10px;
-}
-.dark-mode .software-skill-inline > p,
 .dark-mode .software-skill-name {
   color: $textColorDarkMuted;
-}
-.software-skill-name:hover ~ p {
-  color: $skillsColor;
 }

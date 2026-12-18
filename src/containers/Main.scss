@@ -1,7 +1,11 @@
 @import "../_globalColor";
 
-.dark-mode {
+.portfolio {
+  min-height: 100vh;
+  display: flow-root;
+}
+
+.portfolio.dark-mode {
   background-color: $darkBackground;
-  color: white;
-  transition: "0.1s";
+  color: $textColorDark;
 }

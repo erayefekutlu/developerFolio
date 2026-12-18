@@ -72,7 +72,16 @@
 }
 
 .language-selector option {
-  color: $textColor;
+  color: inherit;
+  background: $lightBackground1;
+}
+
+.dark-menu .language-selector option {
+  background: $darkBackground;
+}
+
+.dark-menu .grey-color {
+  color: $textColorDarkMuted;
 }
 
 .header .logo {

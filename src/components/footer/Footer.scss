@@ -2,28 +2,28 @@
 
 .footer-text {
   text-align: center;
-  color: $subTitle !important;
+  color: $subTitle;
 }
 
 .footer-text a {
-  color: $buttonColor !important;
+  color: $buttonColor;
   text-decoration: none;
 }
 
 .footer-text a:hover {
-  color: $buttonHover !important;
+  color: $buttonHover;
 }
 
-.dark-mode {
-  color: $textColorDark !important;
+.dark-mode .footer-text {
+  color: $textColorDarkMuted;
 }
 
-.dark-mode a {
-  color: $textColorDark !important;
+.dark-mode .footer-text a {
+  color: #c49aff;
 }
 
-.dark-mode a:hover {
-  color: #c49aff !important;
+.dark-mode .footer-text a:hover {
+  color: $textColorDark;
 }
 
 .footer-div {

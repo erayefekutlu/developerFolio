@@ -5,6 +5,7 @@ import DeferredSection from "../components/deferredSection/DeferredSection";
 import {
   achievementSection,
   blogSection,
+  bigProjects,
   openSource,
   podcastSection,
   skillsSection,
@@ -14,16 +15,16 @@ import {
 } from "../portfolio";
 import {StyleProvider} from "../contexts/StyleContext";
 import {useLocalStorage} from "../hooks/useLocalStorage";
+import Skills from "./skills/Skills";
+import StackProgress from "./skillProgress/skillProgress";
+import Education from "./education/Education";
+import StartupProject from "./StartupProjects/StartupProject";
+import Achievement from "./achievement/Achievement";
+import Contact from "./contact/Contact";
+import Footer from "../components/footer/Footer";
 import "./Main.scss";
 
-const Skills = lazy(() => import("./skills/Skills"));
-const StackProgress = lazy(() => import("./skillProgress/skillProgress"));
-const Education = lazy(() => import("./education/Education"));
 const WorkExperience = lazy(() => import("./workExperience/WorkExperience"));
-const StartupProject = lazy(() => import("./StartupProjects/StartupProject"));
-const Achievement = lazy(() => import("./achievement/Achievement"));
-const Contact = lazy(() => import("./contact/Contact"));
-const Footer = lazy(() => import("../components/footer/Footer"));
 const Blogs = lazy(() => import("./blogs/Blogs"));
 const Talks = lazy(() => import("./talks/Talks"));
 const Podcast = lazy(() => import("./podcast/Podcast"));
@@ -54,28 +55,18 @@ const Main = () => {
   };
 
   return (
-    <div className={isDark ? "dark-mode" : null}>
+    <div className={isDark ? "portfolio dark-mode" : "portfolio"}>
       <StyleProvider value={{isDark: isDark, changeTheme: changeTheme}}>
-        <>
-          <Header />
+        <Header />
+        <main>
           <Greeting />
           {skillsSection.display && (
-            <DeferredSection id="skills" minHeight="720px">
-              <Suspense fallback={null}>
-                <Skills />
-              </Suspense>
-            </DeferredSection>
+            <section id="skills">
+              <Skills />
+            </section>
           )}
-          <DeferredSection minHeight="480px">
-            <Suspense fallback={null}>
-              <StackProgress />
-            </Suspense>
-          </DeferredSection>
-          <DeferredSection minHeight="400px">
-            <Suspense fallback={null}>
-              <Education />
-            </Suspense>
-          </DeferredSection>
+          <StackProgress />
+          <Education />
           {workExperiences.display && (
             <DeferredSection minHeight="400px">
               <Suspense fallback={null}>
@@ -83,51 +74,45 @@ const Main = () => {
               </Suspense>
             </DeferredSection>
           )}
-          {openSource.display && (
-            <DeferredSection id="projects" minHeight="760px">
-              <Suspense fallback={null}>
-                <StartupProject />
-              </Suspense>
-            </DeferredSection>
+          {bigProjects.display && (
+            <section id="projects">
+              <StartupProject />
+            </section>
           )}
           {achievementSection.display && (
-            <DeferredSection id="achievements" minHeight="800px">
-              <Suspense fallback={null}>
-                <Achievement />
-              </Suspense>
-            </DeferredSection>
+            <section id="achievements">
+              <Achievement />
+            </section>
           )}
-          <DeferredSection id="contact" minHeight="400px">
-            <Suspense fallback={null}>
+          <section id="contact">
+            {openSource.display && openSource.showGithubProfile === "true" ? (
+              <Suspense fallback={<Contact />}>
+                <Profile />
+              </Suspense>
+            ) : (
               <Contact />
-            </Suspense>
-          </DeferredSection>
+            )}
+          </section>
           {(blogSection.display ||
             talkSection.display ||
             twitterDetails.display ||
-            podcastSection.display ||
-            openSource.showGithubProfile === "true") && (
+            podcastSection.display) && (
             <DeferredSection minHeight="1px">
               <Suspense fallback={null}>
                 {blogSection.display && <Blogs />}
                 {talkSection.display && <Talks />}
                 {twitterDetails.display && <Twitter />}
                 {podcastSection.display && <Podcast />}
-                {openSource.showGithubProfile === "true" && <Profile />}
               </Suspense>
             </DeferredSection>
           )}
-          <DeferredSection minHeight="100px">
-            <Suspense fallback={<div />}>
-              <Footer />
-            </Suspense>
-          </DeferredSection>
-          {hasInteracted && (
-            <Suspense fallback={<div />}>
-              <ScrollToTopButton />
-            </Suspense>
-          )}
-        </>
+        </main>
+        <Footer />
+        {hasInteracted && (
+          <Suspense fallback={<div />}>
+            <ScrollToTopButton />
+          </Suspense>
+        )}
       </StyleProvider>
     </div>
   );
