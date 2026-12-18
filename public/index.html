@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <link rel="preload" as="image" href="%PUBLIC_URL%/manOnTable.svg" fetchpriority="high" />
-    <script>
+    <script data-cfasync="false">
       (function () {
         var savedLanguage = null;
         try {
@@ -66,7 +66,7 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     
   <!-- Analytics loads only after engagement so it cannot affect the initial view. -->
-  <script>
+  <script data-cfasync="false">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
