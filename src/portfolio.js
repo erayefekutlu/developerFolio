@@ -62,11 +62,8 @@ const uiText = {
     goToTop: translate("Sayfanın başına dön", "Go to Top")
   },
   footer: {
-    madeWith: translate(
-      "DeveloperFolio Ekibi tarafından ❤️ ile hazırlandı",
-      "Made with ❤️ by DeveloperFolio Team"
-    ),
-    themeBy: translate("Tema:", "Theme by")
+    themeBy: translate("Tema:", "Theme by"),
+    editedBy: translate("Düzenleyen:", "Edited by")
   },
   twitter: {
     unavailable: translate(

@@ -5,6 +5,16 @@
   color: $subTitle;
 }
 
+@media (max-width: 520px) {
+  .footer-text span {
+    display: block;
+  }
+
+  .footer-text span[aria-hidden] {
+    display: none;
+  }
+}
+
 .footer-text a {
   color: $buttonColor;
   text-decoration: none;
