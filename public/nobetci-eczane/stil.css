@@ -20,3 +20,17 @@ h2 {
 a {
   color: light-dark(#b3261e, #ff8a80);
 }
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem;
+  border: 1px solid light-dark(#ccc, #555);
+}
